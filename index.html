@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Ulangan Fisika — Masuk Ujian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ 1. LOGIN ============ -->
+<section class="screen" id="screen-login">
+  <div class="card">
+    <span class="badge">Ujian Fisika</span>
+    <h1 style="margin-top:10px;">Masuk ke Sesi Ujian</h1>
+    <p class="subtitle">Isi data dirimu dan kode sesi yang diberikan guru.</p>
+
+    <div class="error-box" id="login-error" hidden></div>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="in-name">Nama lengkap</label>
+        <input type="text" id="in-name" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="in-class">Kelas</label>
+        <input type="text" id="in-class" placeholder="mis. XI IPA 2" required />
+      </div>
+      <div class="field">
+        <label for="in-code">Kode sesi dari guru</label>
+        <input type="text" id="in-code" placeholder="mis. 7QK4RT" style="text-transform:uppercase;" required />
+      </div>
+      <button type="submit" class="btn btn-primary" id="login-submit">Masuk</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 2. RULES / START ============ -->
+<section class="screen" id="screen-rules" hidden>
+  <div class="card">
+    <span class="badge badge--warn">Sebelum mulai</span>
+    <h1 style="margin-top:10px;">Aturan Ujian</h1>
+    <p class="subtitle">Bacalah sebelum menekan tombol mulai.</p>
+
+    <ul class="rules-list">
+      <li><span class="dot"></span>Ujian dibuka dalam mode layar penuh jika perangkatmu mendukung. Usahakan tetap di layar ini sampai selesai.</li>
+      <li><span class="dot"></span>Jangan berpindah tab atau membuka aplikasi lain.</li>
+      <li><span class="dot"></span>Klik kanan dan menyalin teks dinonaktifkan.</li>
+      <li><span class="dot"></span>Keluar layar penuh, pindah tab, dan upaya menyalin tercatat dan terlihat oleh gurumu.</li>
+      <li><span class="dot"></span>Kalau halaman tertutup atau ter-refresh, buka lagi dan masuk dengan nama, kelas, dan kode yang sama. Jawabanmu dilanjutkan.</li>
+      <li><span class="dot"></span>Ujian terdiri dari 12 soal pilihan ganda dengan batas waktu.</li>
+    </ul>
+
+    <button type="button" class="btn btn-primary" id="start-exam-btn">Mulai Ujian</button>
+
+    <div class="disclosure">
+      Catatan jujur: mode layar penuh dan pembatasan di atas adalah upaya pencegahan terbaik yang bisa dilakukan sebuah halaman web — bukan jaminan mutlak. Tombol Esc pada keyboard selalu bisa keluar dari layar penuh (ini dikontrol oleh browser, bukan oleh situs ini), dan tidak ada situs web yang bisa benar-benar mencegah screenshot dari perangkat lain (HP, kamera). Yang dilakukan sistem ini adalah mencatat setiap upaya tersebut agar gurumu bisa melihatnya.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. EXAM ============ -->
+<section id="screen-exam" class="exam-shell" hidden>
+  <div class="exam-topbar">
+    <div class="who">Peserta: <strong id="who-name">-</strong><br /><span id="exam-title-tag" style="font-size:0.78rem;"></span></div>
+    <div class="timer" id="timer">--:--</div>
+  </div>
+  <div class="exam-main">
+    <div class="exam-content">
+      <div class="q-progress" id="q-progress"></div>
+      <div class="q-card" id="q-card"></div>
+    </div>
+  </div>
+</section>
+
+<div class="violation-toast" id="violation-toast"></div>
+
+<div class="fs-overlay" id="fs-overlay" hidden>
+  <div class="box">
+    <h2>Kamu keluar dari layar penuh</h2>
+    <p>Ini tercatat sebagai pelanggaran. Klik tombol di bawah untuk masuk kembali ke mode layar penuh dan melanjutkan ujian.</p>
+    <button type="button" class="btn btn-primary" id="fs-resume-btn">Kembali ke Layar Penuh</button>
+  </div>
+</div>
+
+<!-- ============ 4. RESULT ============ -->
+<section class="screen" id="screen-result" hidden>
+  <div class="card">
+    <span class="badge badge--good">Selesai</span>
+    <h1 style="margin-top:10px;">Ujian Terkumpul</h1>
+    <p class="subtitle" id="result-name">-</p>
+
+    <div class="notice-box" id="result-auto-note" hidden></div>
+
+    <div class="score-ring"><span id="score-ring-text">-/-</span></div>
+
+    <div class="summary-grid">
+      <div class="stat"><div class="n" id="stat-percent">-</div><div class="l">Skor</div></div>
+      <div class="stat"><div class="n" id="stat-violations">-</div><div class="l">Pelanggaran tercatat</div></div>
+    </div>
+
+    <div id="topic-breakdown"></div>
+
+    <p class="small-note" style="text-align:center;margin-top:18px;">Hasil telah dikirim ke gurumu. Kamu boleh menutup halaman ini.</p>
+  </div>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/exam.js"></script>
+</body>
+</html>
